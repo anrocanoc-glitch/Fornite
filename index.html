@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fornitespots | Mapa Temporada Infinito y Pro Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="stormCanvas" aria-hidden="true"></canvas>
+
+  <!-- BARRA DE NAVEGACIÓN ESTILO HUD FORTNITE -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="#121a3a" stroke="#00e5ff" stroke-width="2.5"/>
+            <path d="M11 20c0-3.6 2.7-6 5.7-6 2.9 0 4.3 2.7 5.3 6 1 3.3 2.4 6 5.3 6 3 0 5.7-2.4 5.7-6s-2.7-6-5.7-6c-2.9 0-4.3 2.7-5.3 6-1 3.3-2.4 6-5.3 6-3 0-5.7-2.4-5.7-6z" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">FORNITE<span>SPOTS</span></span>
+          <small class="brand-sub">TEMPORADA INFINITO • BARRIER BAY</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#mapa">Mapa Infinito</a>
+        <a href="#spots">Todos los Spots</a>
+        <a href="#pro-settings">Pro Settings</a>
+        <a href="#guia">Cómo Configurar y Jugar</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="toggleParticles" class="btn-hud" type="button" title="Activar o desactivar partículas">
+          Tormenta: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO TEMPORADA INFINITO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="season-pill">
+          <span class="pulse-dot"></span>
+          TEMPORADA INFINITO • ISLA BARRIER BAY
+        </div>
+        <h1>DOMINA CADA <span class="text-gold">SPOT</span>, COFRE Y <span class="text-cyan">CONFIGURACIÓN PRO</span></h1>
+        <p>
+          Explora las 14 ubicaciones oficiales de <strong>Barrier Bay</strong> con conteo de cofres, cajas de munición,
+          probabilidad de cofres legendarios y ubicaciones de <strong>Cofres Infinitos y Bóvedas</strong>. Además, aplica las configuraciones de los mejores jugadores de mando y teclado paso a paso.
+        </p>
+        <div class="hero-cta">
+          <a href="#mapa" class="btn-fortnite btn-yellow"><span>Abrir Mapa Táctico</span></a>
+          <a href="#pro-settings" class="btn-fortnite btn-cyan"><span>Ver Pro Settings</span></a>
+        </div>
+      </div>
+
+      <div class="hero-stats-panel">
+        <div class="stat-tile rarity-infinite">
+          <span class="stat-value">14</span>
+          <span class="stat-label">Ubicaciones Oficiales</span>
+        </div>
+        <div class="stat-tile rarity-legendary">
+          <span class="stat-value">75</span>
+          <span class="stat-label">Spawns Cofres Infinitos</span>
+        </div>
+        <div class="stat-tile rarity-epic">
+          <span class="stat-value">6</span>
+          <span class="stat-label">Bóvedas Infinitas</span>
+        </div>
+        <div class="stat-tile rarity-rare">
+          <span class="stat-value">7</span>
+          <span class="stat-label">Perfiles Pro (PC & Mando)</span>
+        </div>
+        <div class="season-alert">
+          <strong>Mecánica Clave:</strong> Cuando un jugador con rango <em>Infinite</em> invade la partida, se abren las Bóvedas y aparecen los Cofres Infinitos. ¡Cuidado con la <strong>Tormenta Dividida</strong>!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 1: MAPA INTERACTIVO DE BARRIER BAY -->
+  <section id="mapa" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">MAPA TÁCTICO INTERACTIVO</span>
+          <h2>BARRIER BAY — TEMPORADA INFINITO</h2>
+        </div>
+        <p class="section-desc">Haz clic en cualquier ubicación del mapa para ver sus cofres, munición, % de cofres legendarios, bóvedas y probar el simulador de botín.</p>
+      </div>
+
+      <!-- CONTROLES DE CAPAS DEL MAPA -->
+      <div class="map-toolbar">
+        <div class="layer-toggles" role="group" aria-label="Capas del mapa">
+          <label class="toggle-chip active"><input type="checkbox" data-layer="chests" checked /> <span class="dot dot-gold"></span> Cofres</label>
+          <label class="toggle-chip active"><input type="checkbox" data-layer="ammo" checked /> <span class="dot dot-green"></span> Munición</label>
+          <label class="toggle-chip active"><input type="checkbox" data-layer="legendary" checked /> <span class="dot dot-orange"></span> Legendarios (%)</label>
+          <label class="toggle-chip active"><input type="checkbox" data-layer="infinite" checked /> <span class="dot dot-infinite"></span> Cofres Infinitos</label>
+          <label class="toggle-chip active"><input type="checkbox" data-layer="vaults" checked /> <span class="dot dot-cyan"></span> Bóvedas (6)</label>
+          <label class="toggle-chip"><input type="checkbox" data-layer="storm" /> <span class="dot dot-purple"></span> Tormenta Dividida</label>
+        </div>
+
+        <div class="map-actions">
+          <button id="btnBusRoute" class="btn-mini" type="button">Ruta del Autobús</button>
+          <button id="btnZoomIn" class="btn-mini" type="button" aria-label="Acercar">+</button>
+          <button id="btnZoomOut" class="btn-mini" type="button" aria-label="Alejar">−</button>
+          <button id="btnZoomReset" class="btn-mini" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- ARENA DEL MAPA + PANEL TÁCTICO -->
+      <div class="map-arena">
+        <div class="map-viewport" id="mapViewport">
+          <svg id="barrierBayMap" viewBox="0 0
